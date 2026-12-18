@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ ôn thi trực quan — CSĐK Quá trình</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #e11d48;
+      --chart-6: #0891b2;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #fb7185;
+      --chart-6: #22d3ee;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .strat-btn[aria-selected="true"],
+    .tune-btn[aria-selected="true"],
+    .mode-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .svg-box svg text {
+      font-size: 12px;
+      fill: var(--foreground);
+    }
+    .svg-box svg .svg-muted {
+      fill: var(--muted-foreground);
+    }
+    .svg-box svg .svg-stroke {
+      stroke: var(--foreground);
+    }
+    .svg-box svg .svg-card {
+      fill: var(--card);
+      stroke: var(--border);
+    }
+    .svg-box svg .svg-accent1 { stroke: var(--chart-1); fill: var(--chart-1); }
+    .svg-box svg .svg-accent2 { stroke: var(--chart-2); fill: var(--chart-2); }
+    .svg-box svg .svg-accent3 { stroke: var(--chart-3); fill: var(--chart-3); }
+    .svg-box svg .svg-accent4 { stroke: var(--chart-4); fill: var(--chart-4); }
+    .svg-box svg .svg-accent5 { stroke: var(--chart-5); fill: var(--chart-5); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .math { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-style: italic; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border)] pb-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
+          <a href="../" class="hover:text-[var(--primary)] underline">← Tất cả môn</a>
+          <span>•</span>
+          <span class="uppercase tracking-wider">Kỹ thuật Hóa học • Đề cương 25 trang</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold mt-0.5">Cơ sở Điều khiển Quá trình — Sơ đồ ôn thi trực quan</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">6 chuyên đề</span>
+        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">SVG + Tương tác</span>
+        <span class="px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)]">⚠️ Có gắn cờ lỗi gõ đề cương</span>
+        <button id="themeToggle" class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer font-medium">🌓 Sáng/Tối</button>
+      </div>
+    </header>
+
+    <!-- Main Tabs -->
+    <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" role="tablist" aria-label="Chuyên đề CSĐK">
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="true" data-tab="t1">1. Tổng quan &amp; Thiết bị</button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="t2">2. Ký hiệu P&amp;ID</button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="t3">3. 5 Sách lược ĐK</button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="t4">4. 5 Vòng công nghiệp</button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="t5">5. Động học &amp; Mô phỏng</button>
+      <button class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="t6">6. PID, Chỉnh định &amp; Simulink</button>
+    </nav>
+
+    <!-- ==================== TAB 1: TỔNG QUAN & THIẾT BỊ ==================== -->
+    <section id="t1" class="tab-panel space-y-4">
+      <!-- Closed-loop SVG -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Vòng điều khiển &amp; 4 nhóm biến quá trình <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 1–2)</span></h2>
+          <span class="text-xs text-[var(--muted-foreground)]">3 tác vụ cốt lõi: Đo lường → Xử lý tính toán → Tác động điều chỉnh</span>
+        </div>
+        <div class="svg-box w-full overflow-x-auto">
+          <svg viewBox="0 0 820 265" class="w-full min-w-[660px] h-auto" aria-label="Sơ đồ vòng điều khiển và biến quá trình">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--foreground)" />
+              </marker>
+              <marker id="arrWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+              </marker>
+            </defs>
+            <!-- Disturbance -->
+            <line x1="600" y1="22" x2="600" y2="78" stroke="var(--error)" stroke-width="2" marker-end="url(#arrWarn)" />
+            <text x="600" y="15" text-anchor="middle" style="fill:var(--error);font-weight:600">Nhiễu quá trình z (không can thiệp được)</text>
+
+            <!-- Setpoint -->
+            <line x1="18" y1="115" x2="105" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="60" y="98" text-anchor="middle" style="font-weight:600">Giá trị đặt</text>
+            <text x="60" y="110" text-anchor="middle" class="svg-muted">SP (y_sp)</text>
+
+            <!-- Summing junction -->
+            <circle cx="122" cy="115" r="16" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+            <text x="115" y="112" text-anchor="middle">+</text>
+            <text x="122" y="128" text-anchor="middle">−</text>
+
+            <!-- Error -->
+            <line x1="138" y1="115" x2="195" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="166" y="106" text-anchor="middle" style="font-weight:600">e = y_sp − y</text>
+
+            <!-- Controller -->
+            <rect x="200" y="83" width="135" height="64" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2.5" />
+            <text x="267" y="108" text-anchor="middle" style="font-weight:700;fill:var(--chart-1)">② Bộ điều khiển</text>
+            <text x="267" y="126" text-anchor="middle" class="svg-muted">So sánh &amp; Tính toán</text>
+            <text x="267" y="140" text-anchor="middle" class="svg-muted">(Cốt lõi hệ thống)</text>
+
+            <!-- u -->
+            <line x1="335" y1="115" x2="388" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="361" y="106" text-anchor="middle" style="font-weight:600">u</text>
+
+            <!-- Actuator -->
+            <rect x="393" y="83" width="128" height="64" rx="10" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2.5" />
+            <text x="457" y="106" text-anchor="middle" style="font-weight:700;fill:var(--chart-3)">③ TB Chấp hành</text>
+            <text x="457" y="124" text-anchor="middle" class="svg-muted">Cơ cấu chấp hành</text>
+            <text x="457" y="139" text-anchor="middle" class="svg-muted">+ Cơ cấu điều chỉnh</text>
+
+            <!-- MV -->
+            <line x1="521" y1="115" x2="554" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="537" y="106" text-anchor="middle" style="font-weight:600">x</text>
+
+            <!-- Process -->
+            <rect x="559" y="83" width="125" height="64" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />
+            <text x="621" y="110" text-anchor="middle" style="font-weight:700;fill:var(--chart-2)">Quá trình</text>
+            <text x="621" y="128" text-anchor="middle" class="svg-muted">(Đối tượng ĐK)</text>
+
+            <!-- CV -->
+            <line x1="684" y1="115" x2="795" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="748" y="98" text-anchor="middle" style="font-weight:600">Biến ra y</text>
+            <text x="748" y="110" text-anchor="middle" class="svg-muted">(Biến cần/được ĐK)</text>
+
+            <!-- Feedback branch -->
+            <circle cx="718" cy="115" r="3.5" fill="var(--foreground)" />
+            <polyline points="718,115 718,210 538,210" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Sensor / Transmitter -->
+            <rect x="355" y="180" width="178" height="60" rx="10" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2.5" />
+            <text x="444" y="203" text-anchor="middle" style="font-weight:700;fill:var(--chart-4)">① Thiết bị đo</text>
+            <text x="444" y="220" text-anchor="middle" class="svg-muted">Cảm biến → Chuyển đổi đo</text>
+            <text x="444" y="234" text-anchor="middle" class="svg-muted">(Transmitter)</text>
+
+            <!-- Measurement noise -->
+            <line x1="444" y1="262" x2="444" y2="244" stroke="var(--error)" stroke-width="2" marker-end="url(#arrWarn)" />
+            <text x="530" y="258" style="fill:var(--error)">Nhiễu đo (sai số đo lường)</text>
+
+            <!-- Feedback to sum -->
+            <polyline points="355,210 122,210 122,135" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#arr)" />
+            <text x="235" y="200" text-anchor="middle" style="font-weight:600">Tín hiệu đo chuẩn (y_m)</text>
+
+            <!-- Label MV -->
+            <text x="537" y="162" text-anchor="middle" class="svg-muted">Biến điều khiển (MV)</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--chart-2)]">Biến cần điều khiển</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Gắn trực tiếp mục đích quá trình (ổn định, an toàn, chất lượng SP).</p>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--chart-4)]">Biến được điều khiển</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Biến <strong>trung gian</strong> dùng để điều khiển 1 biến cần ĐK nhưng không đo được.</p>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--chart-3)]">Biến điều khiển (MV)</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Biến vào ta <strong>can thiệp trực tiếp</strong> được (tác động điều khiển) để đạt mục tiêu.</p>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--error)]">Biến nhiễu</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Tác động vào nhưng <strong>không can thiệp được</strong>. Gồm nhiễu quá trình (nhiễu tải) &amp; nhiễu đo.</p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">💡 <strong>Mẹo trắc nghiệm:</strong> Một biến có thể vừa là biến ra của quá trình này, vừa là biến vào của quá trình khác. Hai bài toán điều chỉnh: <em>bám giá trị đặt</em> và <em>loại bỏ nhiễu</em> — trong đó <strong>loại bỏ nhiễu quan trọng và phổ biến hơn</strong>.</p>
+      </div>
+
+      <!-- 3-Tier Pyramid + Safety & Functions -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">3 Cấp của hệ thống ĐK quá trình <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 3)</span></h2>
+          <div class="svg-box w-full overflow-x-auto">
+            <svg viewBox="0 0 460 215" class="w-full min-w-[360px] h-auto">
+              <!-- Tier 3 -->
+              <polygon points="150,15 310,15 350,72 110,72" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2" />
+              <text x="230" y="38" text-anchor="middle" style="font-weight:700;fill:var(--chart-1)">3. Vận hành &amp; Giám sát</text>
+              <text x="230" y="56" text-anchor="middle" class="svg-muted">Con người, HMI, lưu trữ, báo động</text>
+              <!-- Tier 2 -->
+              <polygon points="105,80 355,80 400,138 60,138" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2" />
+              <text x="230" y="103" text-anchor="middle" style="font-weight:700;fill:var(--chart-3)">2. Cấp điều khiển</text>
+              <text x="230" y="121" text-anchor="middle" class="svg-muted">Bộ ĐK: điều chỉnh, rời rạc, trình tự</text>
+              <!-- Tier 1 -->
+              <polygon points="55,146 405,146 448,204 12,204" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2" />
+              <text x="230" y="170" text-anchor="middle" style="font-weight:700;fill:var(--chart-2)">1. Cấp giao diện quá trình</text>
+              <text x="230" y="188" text-anchor="middle" class="svg-muted">TB đo &amp; TB chấp hành: đo, đóng ngắt, truyền động, bảo vệ</text>
+            </svg>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">Điều chỉnh</div>
+              <div class="text-[var(--muted-foreground)]">Quan trọng &amp; tiêu biểu nhất; giữ biến ra gần SP khi có nhiễu.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">ĐK rời rạc</div>
+              <div class="text-[var(--muted-foreground)]">Giữ 1 trạng thái đích (cảnh báo, bảo vệ, băng tải, bơm).</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">ĐK trình tự</div>
+              <div class="text-[var(--muted-foreground)]">Chuyển qua chuỗi trạng thái (khởi động / dừng hệ thống).</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">Vận hành &amp; giám sát</div>
+              <div class="text-[var(--muted-foreground)]">Quản lý dữ liệu, báo động real-time để người can thiệp.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+          <h2 class="text-sm font-bold">Mục đích, An toàn &amp; Phần cứng <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 1, 3–4)</span></h2>
+          <div class="p-3 rounded-lg border border-[var(--error)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--error)]">🛡️ An toàn = Yêu cầu trên hết</div>
+            <div>• 2 lớp: <strong>phòng ngừa</strong> và <strong>giảm nhẹ</strong> tác động sự cố.</div>
+            <div>• Lớp ĐK an toàn và lớp ĐK ổn định phải dùng thiết bị <strong>HOÀN TOÀN ĐỘC LẬP</strong> (không dùng chung).</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--success)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--success)]">💰 Hiệu quả kinh tế</div>
+            <div>Chất lượng SP càng gần <strong>mức giới hạn ràng buộc dưới</strong> mà không vượt quá → lợi nhuận càng cao. <em>Vùng làm việc kinh tế</em> = vùng gần giới hạn trên hoặc dưới.</div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-bold">3 loại tín hiệu chuẩn (tr. 3)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <div class="font-semibold">Tương tự khí nén</div>
+                <div class="text-[var(--muted-foreground)]"><strong>3 – 15 psi</strong></div>
+              </div>
+              <div class="p-2 rounded-lg border border-[var(--warning)] bg-[var(--background)]">
+                <div class="font-semibold">Tín hiệu số <span class="text-[var(--warning)]">⚠️</span></div>
+                <div class="text-[var(--muted-foreground)]">Rời rạc. PDF ghi <strong>4–20 mA</strong> <em>(thực tế 4–20 mA là tương tự dòng)</em>.</div>
+              </div>
+              <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <div class="font-semibold">Tương tự điện</div>
+                <div class="text-[var(--muted-foreground)]">Liên tục (dòng điện / điện áp).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-0.5">
+              <div class="font-bold">Cơ cấu chấp hành van (tr. 4)</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>Khí nén:</strong> màng chắn/lò xo hoặc piston</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>Điện:</strong> động cơ điện</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>Điện từ:</strong> cuộn hút + lò xo</div>
+              <div class="text-[var(--muted-foreground)]">• <strong>Thủy lực:</strong> bơm dầu + màng chắn/lò xo/piston</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-0.5">
+              <div class="font-bold">Chuyển đổi &amp; Cấp nguồn (tr. 4)</div>
+              <div class="text-[var(--muted-foreground)]"><strong>I/P:</strong> dòng → áp suất | <strong>A/D:</strong> analog → số | <strong>E/P:</strong> áp → khí nén</div>
+              <div class="text-[var(--muted-foreground)] mt-1"><strong>AS</strong> khí • <strong>ES</strong> điện • <strong>GS</strong> khí • <strong>HS</strong> thủy lực • <strong>NS</strong> nitơ • <strong>SS</strong> hơi • <strong>WS</strong> nước</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KÝ HIỆU P&ID ==================== -->
+    <section id="t2" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Bộ giải mã ký hiệu thiết bị (ISA) tương tác <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 5)</span></h2>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="tagPresets">
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="T||I|">TI</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="F||I|">FI</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="T|||T">TT</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="F|||T">FT</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="P||IC|">PIC/101</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="L||A|">LA</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="L||A|L">LAL</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="A||C|">AC</button>
+            <button class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-p="P|D|I|T">PDIT</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <label class="space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">1. Đại lượng chính</span>
+            <select id="sel1" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="A">A — Thành phần / Nồng độ</option>
+              <option value="F">F — Lưu lượng (Flow)</option>
+              <option value="I">I — Dòng điện (Current)</option>
+              <option value="L">L — Mức lượng (Level)</option>
+              <option value="P" selected>P — Áp suất (Pressure)</option>
+              <option value="S">S — Tốc độ (Speed)</option>
+              <option value="T">T — Nhiệt độ (Temp)</option>
+              <option value="Y">Y — Khác</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">2. Bổ sung đại lượng</span>
+            <select id="sel2" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="" selected>(Không)</option>
+              <option value="D">D — Hiệu, chênh lệch</option>
+              <option value="F">F — Tỷ lệ (Ratio)</option>
+              <option value="S">S — An toàn (Safety)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">3. Chức năng chính</span>
+            <select id="sel3" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="">(Không)</option>
+              <option value="A">A — Cảnh báo (Alarm)</option>
+              <option value="C">C — Điều khiển (Control)</option>
+              <option value="E">E — Cảm biến (Sensor)</option>
+              <option value="I">I — Hiển thị (Indicator)</option>
+              <option value="IC" selected>IC — Hiển thị &amp; Điều khiển</option>
+              <option value="L">L — Đèn báo (Light)</option>
+              <option value="R">R — Ghi (Recorder)</option>
+              <option value="S">S — Chuyển mạch (Switch)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="font-semibold text-[var(--muted-foreground)]">4. Chức năng bổ sung</span>
+            <select id="sel4" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="" selected>(Không)</option>
+              <option value="L">L — Thấp (Low)</option>
+              <option value="T">T — Truyền (Transmit)</option>
+              <option value="Y">Y — Chuyển đổi, tính toán</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="p-3 rounded-xl border border-[var(--primary)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="w-16 h-16 shrink-0 rounded-full border-2 border-[var(--primary)] flex flex-col items-center justify-center font-bold text-sm">
+            <span id="tagCode">PIC</span>
+            <span class="w-full border-t border-[var(--border)] my-0.5"></span>
+            <span class="text-xs font-normal text-[var(--muted-foreground)]">101</span>
+          </div>
+          <div class="text-xs space-y-1">
+            <div class="text-sm font-bold" id="tagMeaning"></div>
+            <div class="text-[var(--muted-foreground)]">Lưu đồ điều khiển cho biết 4 thông tin: (1) Nhận diện thành phần, (2) Sự kết nối, (3) Vị trí đặt TB (gạch ngang giữa vòng tròn = ở tủ điều khiển; không gạch = tại chỗ), (4) Chức năng bên trong.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Line types + 6 Design Steps -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">7 Ký hiệu đường kết nối <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 6)</span></h2>
+          <div class="svg-box w-full overflow-x-auto">
+            <svg viewBox="0 0 460 225" class="w-full min-w-[340px] h-auto">
+              <!-- 1. Electric -->
+              <text x="8" y="24">Tín hiệu điện</text>
+              <line x1="215" y1="20" x2="445" y2="20" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="10,7" />
+              <!-- 2. Pneumatic -->
+              <text x="8" y="56">Tín hiệu khí nén</text>
+              <line x1="215" y1="52" x2="445" y2="52" stroke="var(--chart-2)" stroke-width="2" />
+              <g stroke="var(--chart-2)" stroke-width="1.8">
+                <line x1="240" y1="57" x2="246" y2="47"/><line x1="245" y1="57" x2="251" y2="47"/>
+                <line x1="295" y1="57" x2="301" y2="47"/><line x1="300" y1="57" x2="306" y2="47"/>
+                <line x1="350" y1="57" x2="356" y2="47"/><line x1="355" y1="57" x2="361" y2="47"/>
+                <line x1="405" y1="57" x2="411" y2="47"/><line x1="410" y1="57" x2="416" y2="47"/>
+              </g>
+              <!-- 3. Hydraulic -->
+              <text x="8" y="88">Tín hiệu thủy lực</text>
+              <line x1="215" y1="84" x2="445" y2="84" stroke="var(--chart-3)" stroke-width="2" />
+              <g stroke="var(--chart-3)" stroke-width="1.8" fill="none">
+                <path d="M242,78 v10 h5 M297,78 v10 h5 M352,78 v10 h5 M407,78 v10 h5"/>
+              </g>
+              <!-- 4. Undefined -->
+              <text x="8" y="120">Nối chung / chưa xác định</text>
+              <line x1="215" y1="116" x2="445" y2="116" stroke="var(--muted-foreground)" stroke-width="1.8" />
+              <g stroke="var(--muted-foreground)" stroke-width="1.6">
+                <line x1="242" y1="121" x2="248" y2="111"/>
+                <line x1="297" y1="121" x2="303" y2="111"/>
+                <line x1="352" y1="121" x2="358" y2="111"/>
+                <line x1="407" y1="121" x2="413" y2="111"/>
+              </g>
+              <!-- 5. Data link -->
+              <text x="8" y="152">Đường truyền dữ liệu (data link)</text>
+              <line x1="215" y1="148" x2="445" y2="148" stroke="var(--chart-4)" stroke-width="2" />
+              <g fill="var(--card)" stroke="var(--chart-4)" stroke-width="2">
+                <circle cx="245" cy="148" r="4.5"/><circle cx="300" cy="148" r="4.5"/><circle cx="355" cy="148" r="4.5"/><circle cx="410" cy="148" r="4.5"/>
+              </g>
+              <!-- 6. Equipment connection -->
+              <text x="8" y="184">Kết nối TB công nghệ</text>
+              <line x1="215" y1="180" x2="445" y2="180" stroke="var(--foreground)" stroke-width="1.6" />
+              <!-- 7. Process pipe -->
+              <text x="8" y="214">Ống dẫn lưu chất quá trình</text>
+              <line x1="215" y1="210" x2="445" y2="210" stroke="var(--foreground)" stroke-width="4" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+          <h2 class="text-sm font-bold">Thiết kế hệ thống ĐK quá trình <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 6)</span></h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">1. PP truyền thống</div>
+              <div class="text-[var(--muted-foreground)]">Dựa vào hiểu biết quá trình và kinh nghiệm thực tế.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">2. PP dựa trên mô hình</div>
+              <div class="text-[var(--muted-foreground)]">3 ích lợi: cơ sở thiết kế bộ ĐK, dùng trực tiếp trong quy luật ĐK, mô phỏng đánh giá &amp; tìm giá trị sơ bộ.</div>
+            </div>
+          </div>
+          <div class="font-bold pt-1">6 bước xây dựng (tr. 6)</div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--chart-1)]">B1.</strong> Xây dựng mục đích điều khiển</li>
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--chart-2)]">B2.</strong> Xây dựng mô hình động của quá trình</li>
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--chart-3)]">B3.</strong> Thiết kế sách lược điều khiển</li>
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--chart-4)]">B4.</strong> Thiết kế bộ điều khiển</li>
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--chart-5)]">B5.</strong> Lựa chọn phần cứng &amp; phần mềm</li>
+            <li class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><strong class="text-[var(--success)]">B6.</strong> Triển khai và hiệu chỉnh</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 5 SÁCH LƯỢC ĐK ==================== -->
+    <section id="t3" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">5 Sách lược điều khiển cốt lõi <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 6–8)</span></h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Mọi sách lược đều phát triển từ 2 nguyên lý gốc: <strong>Phản hồi</strong> &amp; <strong>Theo nhiễu</strong></span>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" id="stratTabs">
+          <button class="strat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="true" data-s="fb">Phản hồi (FB)</button>
+          <button class="strat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-s="ff">Truyền thẳng (FF)</button>
+          <button class="strat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-s="fbff">Kết hợp FB + FF</button>
+          <button class="strat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-s="ratio">Tỷ lệ (Ratio)</button>
+          <button class="strat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-s="cascade">Điều khiển tầng (Cascade)</button>
+        </div>
+
+        <div id="stratContent" class="space-y-3"></div>
+      </div>
+
+      <!-- Quick comparison table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+        <h3 class="text-sm font-bold mb-2">Bảng so sánh nhanh để chọn trắc nghiệm</h3>
+        <table class="w-full text-xs text-left border-collapse min-w-[580px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Sách lược</th>
+              <th class="py-2 pr-3">Đo cái gì?</th>
+              <th class="py-2 pr-3">Tốc độ</th>
+              <th class="py-2 pr-3">Nhiễu không đo được</th>
+              <th class="py-2">Độ chính xác</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="py-2 pr-3 font-semibold">Phản hồi (FB)</td><td>Biến ra được ĐK (<span class="math">y</span>)</td><td class="text-[var(--error)]">Chậm</td><td class="text-[var(--success)]">Triệt tiêu được</td><td class="text-[var(--success)]">Cao</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Truyền thẳng (FF)</td><td>Nhiễu đo được (<span class="math">z</span>)</td><td class="text-[var(--success)]">Nhanh (trước khi ảnh hưởng <span class="math">y</span>)</td><td class="text-[var(--error)]">Không triệt tiêu</td><td class="text-[var(--warning)]">Không cao</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">FB + FF</td><td>Cả <span class="math">z</span> (đo được) và <span class="math">y</span></td><td class="text-[var(--success)]">Nhanh</td><td class="text-[var(--success)]">Triệt tiêu được (nhờ FB)</td><td class="text-[var(--success)]">Cao</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Tỷ lệ (Ratio)</td><td>2 dòng vào (≥1 kiểm soát, 1 nhiễu)</td><td class="text-[var(--success)]">Nhanh (chỉnh tham số dễ)</td><td class="text-[var(--error)]">Không triệt tiêu</td><td class="text-[var(--warning)]">Không cao</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Tầng (Cascade)</td><td>Vòng ngoài (FB) + vòng trong (FB/Ratio)</td><td class="text-[var(--success)]">Khử nhiễu sớm tại nơi phát sinh</td><td class="text-[var(--success)]">Tốt (vòng ngoài luôn là FB)</td><td class="text-[var(--success)]">Cao (dùng khi vòng đơn chậm)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 5 VÒNG CÔNG NGHIỆP ==================== -->
+    <section id="t4" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <!-- Flow -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--chart-1)]">1. Lưu lượng (Flow)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-semibold">PI</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">Lấy mẫu &amp; đáp ứng <strong>nhanh</strong>, dùng hệ số khuếch đại <strong>nhỏ</strong> để tránh khuếch đại nhiễu ngẫu nhiên.</p>
+          <div><strong>3 cách chấp hành:</strong> van • đường ống hồi lưu • đổi tốc độ bơm (<strong>biến tần</strong> đổi tần số nguồn) / góc cánh quạt.</div>
+          <div class="p-2 rounded-lg border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">
+            <strong>⚠️ Bẫy hay thi:</strong><br/>
+            • <strong>KHÔNG dùng D</strong> (nhiễu tần số cao → mất ổn định).<br/>
+            • Không lắp TB khác trên đường hút <strong>bơm ly tâm</strong> (mài mòn, giảm hiệu suất).<br/>
+            • Không lắp van ĐK trên đường hút <strong>bơm piston</strong> (tăng áp vỡ ống).
+          </div>
+        </div>
+
+        <!-- Level -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--chart-2)]">2. Mức (Level)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-semibold">ON/OFF • Tầng</span>
+          </div>
+          <div><strong>Cảm biến:</strong> radar, siêu âm, đo phao, đo áp suất.</div>
+          <div><strong>Chấp hành:</strong> van hoặc bơm ở đầu ra bồn chứa.</div>
+          <div><strong>Không cần chính xác cao:</strong> dùng ON/OFF.</div>
+          <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div>• <strong>Không chuyển pha:</strong> tùy cách dùng bồn, có thể dùng <strong>ĐK tầng</strong>.</div>
+            <div>• <strong>Có chuyển pha:</strong> thay đổi <strong>lưu lượng chất tải nhiệt</strong>.</div>
+          </div>
+        </div>
+
+        <!-- Pressure -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--chart-3)]">3. Áp suất (Pressure)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-semibold">3 cách</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">Trong hệ thống công nghệ hóa học (tr. 9), thường điều chỉnh bằng:</p>
+          <ol class="list-decimal pl-4 space-y-1">
+            <li>Kiểm soát lưu lượng <strong>nước làm nguội</strong> ở thiết bị ngưng tụ.</li>
+            <li>Kiểm soát lưu lượng <strong>khí ngưng</strong> đi ra từ thiết bị.</li>
+            <li>Điều khiển <strong>độ mở van</strong> gắn trên ống bằng bộ ĐK trực tiếp.</li>
+          </ol>
+        </div>
+
+        <!-- Temperature -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--chart-5)]">4. Nhiệt độ (Temp)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-semibold">PI / PID + FF / Tầng</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">Vòng nhiệt độ thường đáp ứng chậm:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Dùng <strong>truyền thẳng (FF)</strong> để tăng tốc độ đáp ứng.</li>
+            <li>Bộ ĐK: <strong>PI, PID</strong>. Khi đối mặt <strong>nhiễu mạnh</strong> mà không đạt yêu cầu → kết hợp <strong>truyền thẳng hoặc tầng</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- pH -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 md:col-span-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[var(--chart-4)]">5. pH <span class="font-normal text-[var(--muted-foreground)]">(tr. 9–10)</span></h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-semibold">ON/OFF • PI / PID</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+              <div class="font-bold">2 loại hệ thống</div>
+              <div>• Giữ pH trong <strong>1 khoảng nhất định</strong> → <strong>ON/OFF</strong>.</div>
+              <div>• Giữ <strong>chính xác</strong> tại giá trị đặt → <strong>PI / PID</strong>.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+              <div class="font-bold">3 giải pháp công nghệ</div>
+              <div>1. <strong>Tăng thể tích TB phản ứng</strong> → tăng hằng số thời gian → tăng ổn định, cài tỷ số ĐK cao hơn, giảm sai số.</div>
+              <div>2. Dùng <strong>nhiều thiết bị nối tiếp</strong>.</div>
+              <div>3. Dùng <strong>2 van kích thước khác nhau</strong> (bù thay đổi hệ số khuếch đại đối tượng).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ĐỘNG HỌC & MÔ PHỎNG ==================== -->
+    <section id="t5" class="tab-panel hidden space-y-4">
+      <!-- Interactive Step Response Simulator -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Mô phỏng đáp ứng nấc — Bậc 1 (FOPDT) &amp; Bậc 2 (SOPDT) <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 11, 15, 17–18)</span></h2>
+          <div class="flex gap-1.5 text-xs">
+            <button class="mode-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="true" data-mode="1">Bậc 1 (FOPDT)</button>
+            <button class="mode-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-mode="2">Bậc 2 (SOPDT)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-[var(--background)] p-3 rounded-lg border border-[var(--border)]">
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Khuếch đại <span class="math">K</span></span><strong id="vK" class="font-mono">1.0</strong></div>
+            <input id="slK" type="range" min="0.4" max="2.0" step="0.1" value="1.0" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Thời hằng <span class="math">τ</span></span><strong id="vTau" class="font-mono">2.0 s</strong></div>
+            <input id="slTau" type="range" min="0.5" max="5.0" step="0.5" value="2.0" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span>Thời gian trễ <span class="math">θ</span></span><strong id="vTheta" class="font-mono">1.0 s</strong></div>
+            <input id="slTheta" type="range" min="0" max="4.0" step="0.5" value="1.0" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1" id="wrapZeta" style="opacity:0.4">
+            <div class="flex justify-between"><span>Dao động <span class="math">ζ</span></span><strong id="vZeta" class="font-mono">0.40</strong></div>
+            <input id="slZeta" type="range" min="0" max="1.6" step="0.05" value="0.4" disabled class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <canvas id="stepCanvas" width="760" height="250" class="w-full min-w-[460px] h-auto rounded-lg border border-[var(--border)] bg-[var(--background)]"></canvas>
+        </div>
+
+        <div id="simStats" class="flex flex-wrap gap-2 text-xs"></div>
+      </div>
+
+      <!-- 4 Forcing functions + Quality Metrics + Block algebra -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">4 Hàm cưỡng bức &amp; Laplace <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 10–12)</span></h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold text-[var(--chart-1)]">1. Hàm xung δ(t) → 1</div>
+              <div class="text-[var(--muted-foreground)]">Mô tả <strong>nhiễu</strong>. Đáp ứng = hàm trọng lượng <span class="math">g(t)</span>.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold text-[var(--chart-2)]">2. Hàm nấc M → M/s</div>
+              <div class="text-[var(--muted-foreground)]">Khảo sát hệ <strong>điều chỉnh</strong>. Đáp ứng = <span class="math">h(t)</span>.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold text-[var(--chart-3)]">3. Hàm dốc a·t → a/s²</div>
+              <div class="text-[var(--muted-foreground)]">Khảo sát hệ <strong>điều khiển bám</strong>.</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold text-[var(--chart-4)]">4. Hàm sin A·sin(ωt)</div>
+              <div class="text-[var(--muted-foreground)]">Khảo sát hệ <strong>điều khiển bám</strong>.</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1 font-mono">
+            <div>L{e<sup>−αt</sup>} = 1/(s+α) &nbsp;|&nbsp; L{f(t−θ)} = e<sup>−θs</sup>F(s)</div>
+            <div>L{f<sup>(n)</sup>} = s<sup>n</sup>F(s) &nbsp;|&nbsp; L{∫f dt} = F(s)/s <span class="font-sans text-[var(--muted-foreground)]">(ĐK đầu = 0)</span></div>
+            <div>ĐL giá trị cuối: f(∞) = lim<sub>s→0</sub> sF(s) &nbsp;|&nbsp; đầu: f(0) = lim<sub>s→∞</sub> sF(s)</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">• <strong>Biến chênh lệch</strong> (tr. 11) giúp ĐK đầu và đạo hàm ban đầu = 0. <strong>Tuyến tính hóa</strong> quanh điểm làm việc. <span class="text-[var(--warning)]">⚠️ tr. 10 ghi "phi tuyến: ȳ = Kx+b" (thực chất là tuyến tính).</span></p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">Sơ đồ khối &amp; Chỉ số chất lượng <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 13–17)</span></h3>
+          <div class="grid grid-cols-3 gap-2 font-mono text-center">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-sans font-bold mb-0.5">Nối tiếp</div>G₁·G₂·…·Gₙ
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-sans font-bold mb-0.5">Song song</div>G₁ + G₂ + …
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-sans font-bold mb-0.5">Phản hồi âm</div>G / (1 + GH)
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1 font-mono">
+            <div>Kênh chủ đạo: G<sub>Y-Ysp</sub> = (G<sub>c</sub>G<sub>v</sub>G<sub>p</sub>) / (1 + G<sub>c</sub>G<sub>v</sub>G<sub>p</sub>G<sub>m</sub>)</div>
+            <div>Kênh nhiễu: &nbsp; G<sub>Y-Z</sub> = G<sub>z</sub> / (1 + G<sub>c</sub>G<sub>v</sub>G<sub>p</sub>G<sub>m</sub>)</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">Tốc độ: t<sub>xl</sub></div>
+              <div class="text-[var(--muted-foreground)]">Càng nhỏ càng tốt. Bậc 1 ≈ <strong>5T</strong>.</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">Chính xác: e<sub>xl</sub></div>
+              <div class="text-[var(--muted-foreground)]">y<sub>sp</sub> − y<sub>xl</sub> = lim<sub>s→0</sub> sE.</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-bold">Dao động: POT</div>
+              <div class="text-[var(--muted-foreground)]">(y<sub>max</sub>−y<sub>xl</sub>)/y<sub>xl</sub> ≤ <strong>20–25%</strong>.</div>
+            </div>
+          </div>
+          <div class="text-[var(--muted-foreground)]"><strong>3 tiêu chuẩn tích phân:</strong> IAE = ∫|e|dt • ISE = ∫e²dt • ITAE = ∫t|e|dt → min.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PID, CHỈNH ĐỊNH & SIMULINK ==================== -->
+    <section id="t6" class="tab-panel hidden space-y-4">
+      <!-- ON/OFF + PID Tuning Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">ON/OFF &amp; 2 dạng PID <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 18–20)</span></h2>
+          <div class="svg-box w-full overflow-x-auto">
+            <svg viewBox="0 0 440 130" class="w-full min-w-[320px] h-auto">
+              <!-- Ideal -->
+              <text x="95" y="16" text-anchor="middle" style="font-weight:700">ON/OFF lý tưởng</text>
+              <line x1="20" y1="72" x2="170" y2="72" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+              <line x1="95" y1="24" x2="95" y2="115" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+              <polyline points="28,98 95,98 95,44 162,44" fill="none" stroke="var(--chart-1)" stroke-width="2.5"/>
+              <text x="166" y="76" class="svg-muted">e</text>
+              <text x="100" y="38" style="fill:var(--chart-1)">u_max</text>
+              <text x="28" y="112" style="fill:var(--chart-1)">u_min</text>
+
+              <!-- Practical -->
+              <text x="325" y="16" text-anchor="middle" style="font-weight:700">ON/OFF thực tế (khoảng chết)</text>
+              <line x1="225" y1="72" x2="425" y2="72" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+              <line x1="325" y1="24" x2="325" y2="115" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+              <rect x="295" y="44" width="60" height="54" fill="var(--warning)" opacity="0.12"/>
+              <polyline points="235,98 355,98 355,44" fill="none" stroke="var(--error)" stroke-width="2.5"/>
+              <polyline points="415,44 295,44 295,98" fill="none" stroke="var(--success)" stroke-width="2.5"/>
+              <text x="295" y="114" text-anchor="middle" class="svg-muted">−δ</text>
+              <text x="355" y="114" text-anchor="middle" class="svg-muted">+δ</text>
+              <text x="325" y="126" text-anchor="middle" style="fill:var(--warning)">Giữ nguyên u(t)</text>
+            </svg>
+          </div>
+          <p class="text-[var(--muted-foreground)]"><span class="text-[var(--warning)]">⚠️ tr. 19</span> gõ nhầm dòng cuối <code>e(t)&gt;0</code> — đúng là <code>e(t) &gt; +δ</code> → u<sub>max</sub>, <code>e(t) &lt; −δ</code> → u<sub>min</sub>.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-sans font-bold mb-0.5">PID truyền thống</div>
+              G<sub>c</sub> = k<sub>p</sub> + k<sub>I</sub>/s + k<sub>D</sub>s
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="font-sans font-bold mb-0.5">PID dạng chuẩn</div>
+              G<sub>c</sub> = k<sub>c</sub>(1 + 1/(τ<sub>I</sub>s) + τ<sub>D</sub>s)<br/>
+              <span class="text-[var(--muted-foreground)]">τ<sub>I</sub>=k<sub>c</sub>/k<sub>I</sub>, τ<sub>D</sub>=k<sub>D</sub>/k<sub>c</sub></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Ảnh hưởng PID &amp; Cách chọn quy luật <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 21)</span></h2>
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 text-left">Chỉ tiêu</th>
+                <th class="py-1.5">Tăng k<sub>p</sub></th>
+                <th class="py-1.5">Giảm τ<sub>I</sub></th>
+                <th class="py-1.5">Tăng τ<sub>D</sub></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-1.5 text-left font-semibold">Sai lệch tĩnh e<sub>xl</sub></td><td class="text-[var(--success)]">Giảm</td><td class="text-[var(--success)] font-bold">Triệt tiêu</td><td class="text-[var(--muted-foreground)]">Ít thay đổi</td></tr>
+              <tr><td class="py-1.5 text-left font-semibold">Thời gian t<sub>xl</sub></td><td class="text-[var(--success)]">Giảm</td><td class="text-[var(--success)]">Giảm</td><td class="text-[var(--success)]">Giảm ít</td></tr>
+              <tr><td class="py-1.5 text-left font-semibold">Vọt lố POT</td><td class="text-[var(--error)]">Tăng</td><td class="text-[var(--error)]">Tăng</td><td class="text-[var(--success)]">Giảm ít</td></tr>
+            </tbody>
+          </table>
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold">Chọn theo tỷ số trễ / thời hằng (θ/τ) &amp; t<sub>xl</sub>:</div>
+            <div>• <strong>θ/τ &lt; 0,2</strong> → ON/OFF &nbsp;|&nbsp; <strong>0,2 ≤ θ/τ ≤ 1</strong> → Liên tục &nbsp;|&nbsp; <strong>θ/τ &gt; 1</strong> → Nhiều vòng.</div>
+            <div>• <strong>P:</strong> có quán tính, chấp nhận e<sub>xl</sub> lớn (không triệt tiêu được e<sub>xl</sub>).</div>
+            <div>• <strong>PI:</strong> thông dụng nhất, triệt tiêu e<sub>xl</sub>, dùng khi t<sub>xl</sub> &gt; <strong>5T</strong>.</div>
+            <div>• <strong>PID:</strong> khi t<sub>xl</sub> mong muốn <strong>4T–6T</strong>.</div>
+          </div>
+          <div class="text-[var(--muted-foreground)]"><strong>Chọn τ<sub>cl</sub>:</strong> Åström–Hägglund: <code>3θ</code> • Blevins: <code>2–3τ</code> • Skogestad: <code>0,5–1,5θ</code>.</div>
+        </div>
+      </div>
+
+      <!-- Tuning methods switcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+        <h2 class="text-sm font-bold">Các phương pháp xác định &amp; chỉnh định PID <span class="text-xs font-normal text-[var(--muted-foreground)]">(tr. 21–24)</span></h2>
+        <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" id="tuneTabs">
+          <button class="tune-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="true" data-m="ds">Tổng hợp trực tiếp</button>
+          <button class="tune-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-m="imc">IMC (Chien–Fruehauf)</button>
+          <button class="tune-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-m="step">Đáp ứng nấc (Z-N 1)</button>
+          <button class="tune-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-m="ult">Dao động tới hạn &amp; T-L</button>
+          <button class="tune-btn px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" aria-selected="false" data-m="sim">Rơle &amp; MATLAB Simulink</button>
+        </div>
+        <div id="tuneContent"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ---- Main Tabs ----
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 't5') drawStep();
+      });
+    });
+
+    // ---- ISA-5.1 Decoder ----
+    const m1 = { A: 'thành phần / nồng độ', F: 'lưu lượng', I: 'dòng điện', L: 'mức lượng', P: 'áp suất', S: 'tốc độ', T: 'nhiệt độ', Y: 'đại lượng khác' };
+    const m2 = { '': '', D: 'chênh lệch (hiệu) ', F: 'tỷ lệ ', S: 'an toàn ' };
+    const m3 = { '': '', A: 'cảnh báo', C: 'điều khiển', E: 'cảm biến', I: 'chỉ thị (hiển thị)', IC: 'điều khiển và chỉ thị', L: 'đèn báo', R: 'ghi', S: 'chuyển mạch' };
+    const m4 = { '': '', L: ' mức thấp', T: ' tiếp nhận và truyền tín hiệu', Y: ' chuyển đổi / tính toán' };
+    const [s1, s2, s3, s4] = ['sel1','sel2','sel3','sel4'].map(id => document.getElementById(id));
+    function updateTag() {
+      const code = s1.value + s2.value + s3.value + s4.value;
+      document.getElementById('tagCode').textContent = code;
+      const fn = (m3[s3.value] + m4[s4.value]).trim() || 'đo';
+      document.getElementById('tagMeaning').textContent = `${code}: Thiết bị ${fn} ${m2[s2.value]}${m1[s1.value]}`;
+    }
+    [s1, s2, s3, s4].forEach(el => el.addEventListener('change', updateTag));
+    document.querySelectorAll('#tagPresets button').forEach(b => {
+      b.addEventListener('click', () => {
+        const [a, c, d, e] = b.dataset.p.split('|');
+        s1.value = a; s2.value = c; s3.value = d; s4.value = e;
+        updateTag();
+      });
+    });
+    updateTag();
+
+    // ---- 5 Control Strategies ----
+    const strategies = {
+      fb: {
+        title: 'Sách lược điều khiển phản hồi (Feedback)',
+        desc: 'Đo giá trị biến được điều khiển (y) ở đầu ra và phản hồi về bộ điều khiển để so sánh với Setpoint.',
+        pros: 'Độ chính xác cao; triệt tiêu được ảnh hưởng của nhiễu không biết trước / không đo được.',
+        cons: 'Tác động khắc phục chậm, phát hiện sai lệch và hiệu chỉnh chậm.',
+        svg: `<svg viewBox="0 0 700 175" class="w-full min-w-[540px] h-auto">
+          <defs><marker id="af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--foreground)"/></marker></defs>
+          <line x1="15" y1="75" x2="80" y2="75" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <text x="45" y="65" text-anchor="middle">SP</text>
+          <circle cx="96" cy="75" r="14" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <line x1="110" y1="75" x2="160" y2="75" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <text x="135" y="66" text-anchor="middle">e</text>
+          <rect x="165" y="52" width="85" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <text x="207" y="80" text-anchor="middle" style="font-weight:700">BĐK</text>
+          <line x1="250" y1="75" x2="300" y2="75" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <rect x="305" y="52" width="105" height="46" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+          <text x="357" y="80" text-anchor="middle">TB chấp hành</text>
+          <line x1="410" y1="75" x2="465" y2="75" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <line x1="525" y1="18" x2="525" y2="48" stroke="var(--error)" stroke-width="2" marker-end="url(#af)"/>
+          <text x="525" y="13" text-anchor="middle" style="fill:var(--error)">Nhiễu z</text>
+          <rect x="470" y="52" width="110" height="46" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="525" y="80" text-anchor="middle" style="font-weight:700">Quá trình</text>
+          <line x1="580" y1="75" x2="675" y2="75" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <text x="640" y="65" text-anchor="middle" style="font-weight:700">y</text>
+          <polyline points="620,75 620,145 415,145" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+          <rect x="305" y="124" width="105" height="42" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2"/>
+          <text x="357" y="150" text-anchor="middle">Thiết bị đo</text>
+          <polyline points="305,145 96,145 96,92" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#af)"/>
+        </svg>`
+      },
+      ff: {
+        title: 'Sách lược điều khiển truyền thẳng / bù nhiễu (Feedforward)',
+        desc: 'Đo trực tiếp nhiễu đo được (z) rồi tác động ngăn chặn ảnh hưởng của nhiễu TRƯỚC khi nó tác động đến biến ra y.',
+        pros: 'Tác động rất nhanh (chủ động bù nhiễu).',
+        cons: 'Độ chính xác không cao; không triệt tiêu được các biến nhiễu không đo được.',
+        svg: `<svg viewBox="0 0 700 165" class="w-full min-w-[540px] h-auto">
+          <defs><marker id="aff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--foreground)"/></marker></defs>
+          <line x1="25" y1="115" x2="120" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#aff)"/>
+          <text x="65" y="105" text-anchor="middle">SP</text>
+          <rect x="125" y="92" width="90" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <text x="170" y="120" text-anchor="middle" style="font-weight:700">BĐK</text>
+          <line x1="215" y1="115" x2="285" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#aff)"/>
+          <rect x="290" y="92" width="110" height="46" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+          <text x="345" y="120" text-anchor="middle">TB chấp hành</text>
+          <line x1="400" y1="115" x2="475" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#aff)"/>
+          <rect x="480" y="92" width="110" height="46" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="535" y="120" text-anchor="middle" style="font-weight:700">Quá trình</text>
+          <line x1="590" y1="115" x2="675" y2="115" stroke="var(--foreground)" stroke-width="2" marker-end="url(#aff)"/>
+          <text x="645" y="105" text-anchor="middle" style="font-weight:700">y</text>
+          <line x1="535" y1="18" x2="535" y2="88" stroke="var(--error)" stroke-width="2" marker-end="url(#aff)"/>
+          <text x="535" y="13" text-anchor="middle" style="fill:var(--error)">Nhiễu đo được z</text>
+          <polyline points="535,42 405,42" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#aff)"/>
+          <rect x="290" y="22" width="110" height="40" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2"/>
+          <text x="345" y="47" text-anchor="middle">Thiết bị đo z</text>
+          <polyline points="290,42 170,42 170,88" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#aff)"/>
+        </svg>`
+      },
+      fbff: {
+        title: 'Kết hợp Phản hồi + Truyền thẳng (FB + FF)',
+        desc: 'FF triệt tiêu nhanh nhiễu đo được; FB khử phần sai lệch còn sót lại và nhiễu không đo được. Hai tín hiệu cộng lại tại bộ tổng trước TB chấp hành.',
+        pros: 'Vừa nhanh (FF) vừa chính xác (FB), bù được cả nhiễu đo được lẫn không đo được.',
+        cons: 'Cấu trúc phức tạp hơn, tốn thêm cảm biến và bộ điều khiển.',
+        svg: `<svg viewBox="0 0 700 205" class="w-full min-w-[540px] h-auto">
+          <defs><marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--foreground)"/></marker></defs>
+          <line x1="12" y1="100" x2="65" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <text x="36" y="90" text-anchor="middle">SP</text>
+          <circle cx="80" cy="100" r="13" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <line x1="93" y1="100" x2="132" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="137" y="78" width="75" height="44" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <text x="174" y="105" text-anchor="middle" style="font-weight:700">BĐK FB</text>
+          <line x1="212" y1="100" x2="262" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <circle cx="277" cy="100" r="13" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2"/>
+          <text x="277" y="104" text-anchor="middle">+</text>
+          <line x1="290" y1="100" x2="335" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="340" y="78" width="95" height="44" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+          <text x="387" y="105" text-anchor="middle">Chấp hành</text>
+          <line x1="435" y1="100" x2="480" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="485" y="78" width="105" height="44" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="537" y="105" text-anchor="middle" style="font-weight:700">Quá trình</text>
+          <line x1="590" y1="100" x2="675" y2="100" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <text x="645" y="90" text-anchor="middle">y</text>
+          <!-- FF top -->
+          <line x1="537" y1="14" x2="537" y2="74" stroke="var(--error)" stroke-width="2" marker-end="url(#ac)"/>
+          <text x="537" y="11" text-anchor="middle" style="fill:var(--error)">Nhiễu z</text>
+          <polyline points="537,38 440,38" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="345" y="20" width="90" height="36" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2"/>
+          <text x="390" y="43" text-anchor="middle">TB đo z</text>
+          <line x1="345" y1="38" x2="318" y2="38" stroke="var(--error)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="240" y="20" width="74" height="36" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2"/>
+          <text x="277" y="43" text-anchor="middle" style="font-weight:700">BĐK FF</text>
+          <line x1="277" y1="56" x2="277" y2="83" stroke="var(--error)" stroke-width="2" marker-end="url(#ac)"/>
+          <!-- FB bottom -->
+          <polyline points="625,100 625,172 440,172" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+          <rect x="345" y="152" width="90" height="38" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2"/>
+          <text x="390" y="176" text-anchor="middle">TB đo y</text>
+          <polyline points="345,172 80,172 80,117" fill="none" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ac)"/>
+        </svg>`
+      },
+      ratio: {
+        title: 'Sách lược điều khiển tỷ lệ (Ratio) — và kết hợp phản hồi',
+        desc: 'Dạng đặc biệt của truyền thẳng: nhận thông tin 2 dòng đầu vào (≥1 dòng kiểm soát can thiệp được + 1 dòng nhiễu/không kiểm soát) và duy trì tỷ lệ thích hợp. Có thể ghép thêm vòng phản hồi ngoài (FBC) để đặt lại R_sp.',
+        pros: 'Lựa chọn tham số đơn giản hơn nhiều so với bù nhiễu thuần túy; rất hay dùng thực tế.',
+        cons: 'Nếu chỉ dùng tỷ lệ thuần: độ chính xác không cao, không triệt tiêu được nhiễu không đo được.',
+        svg: `<svg viewBox="0 0 700 175" class="w-full min-w-[540px] h-auto">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--foreground)"/></marker></defs>
+          <line x1="15" y1="88" x2="68" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="40" y="78" text-anchor="middle">Y_sp</text>
+          <circle cx="82" cy="88" r="13" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <line x1="95" y1="88" x2="140" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="145" y="65" width="75" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <text x="182" y="93" text-anchor="middle" style="font-weight:700">FBC</text>
+          <line x1="220" y1="88" x2="270" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="245" y="78" text-anchor="middle">R_sp</text>
+          <rect x="275" y="65" width="80" height="46" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2"/>
+          <text x="315" y="93" text-anchor="middle" style="font-weight:700">FFC (Tỷ lệ)</text>
+          <line x1="355" y1="88" x2="400" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="405" y="65" width="90" height="46" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+          <text x="450" y="93" text-anchor="middle">Chấp hành</text>
+          <line x1="495" y1="88" x2="530" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="535" y="65" width="95" height="46" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="582" y="93" text-anchor="middle" style="font-weight:700">Quá trình</text>
+          <line x1="630" y1="88" x2="685" y2="88" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ar)"/>
+          <line x1="582" y1="18" x2="582" y2="61" stroke="var(--error)" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="582" y="13" text-anchor="middle" style="fill:var(--error)">Dòng nhiễu z</text>
+          <polyline points="582,36 315,36 315,61" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#ar)"/>
+          <polyline points="658,88 658,150 82,150 82,104" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#ar)"/>
+          <text x="370" y="143" text-anchor="middle" class="svg-muted">Vòng phản hồi ngoài đặt lại R_sp (hình 2.10 tr. 8)</text>
+        </svg>`
+      },
+      cascade: {
+        title: 'Sách lược điều khiển tầng (Cascade)',
+        desc: 'Nhiều bộ ĐK lồng nhau: tín hiệu ra của VÒNG NGOÀI làm giá trị đặt (SP) cho VÒNG TRONG. Dùng khi vòng đơn đáp ứng chậm. Vòng ngoài LUÔN là phản hồi; vòng trong có thể là phản hồi hoặc tỷ lệ.',
+        pros: 'Vòng trong (vd: lưu lượng) sớm phát hiện &amp; giảm thiểu nhiễu ngay tại nơi phát sinh trước khi ảnh hưởng đầu ra chính.',
+        cons: 'Cần thêm cảm biến/bộ ĐK cho vòng trong và phải chỉnh định vòng trong trước vòng ngoài.',
+        svg: `<svg viewBox="0 0 700 185" class="w-full min-w-[540px] h-auto">
+          <defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--foreground)"/></marker></defs>
+          <line x1="10" y1="68" x2="55" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <text x="30" y="58" text-anchor="middle">T_sp</text>
+          <circle cx="70" cy="68" r="12" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <line x1="82" y1="68" x2="115" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="120" y="46" width="80" height="44" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+          <text x="160" y="73" text-anchor="middle" style="font-weight:700">TIC (ngoài)</text>
+          <line x1="200" y1="68" x2="245" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <text x="222" y="58" text-anchor="middle">G_sp</text>
+          <circle cx="260" cy="68" r="12" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2"/>
+          <line x1="272" y1="68" x2="305" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="310" y="46" width="80" height="44" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2"/>
+          <text x="350" y="73" text-anchor="middle" style="font-weight:700">FIC (trong)</text>
+          <line x1="390" y1="68" x2="430" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="435" y="46" width="70" height="44" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+          <text x="470" y="73" text-anchor="middle">Van ĐK</text>
+          <line x1="505" y1="68" x2="545" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="550" y="46" width="90" height="44" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="595" y="73" text-anchor="middle" style="font-weight:700">QT TĐN</text>
+          <line x1="640" y1="68" x2="688" y2="68" stroke="var(--foreground)" stroke-width="2" marker-end="url(#ak)"/>
+          <text x="670" y="58" text-anchor="middle">T₂</text>
+          <!-- Inner loop -->
+          <polyline points="525,68 525,120 400,120" fill="none" stroke="var(--chart-5)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="310" y="103" width="85" height="32" rx="6" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.8"/>
+          <text x="352" y="124" text-anchor="middle">FT-101</text>
+          <polyline points="310,120 260,120 260,84" fill="none" stroke="var(--chart-5)" stroke-width="2" marker-end="url(#ak)"/>
+          <!-- Outer loop -->
+          <polyline points="665,68 665,164 400,164" fill="none" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ak)"/>
+          <rect x="310" y="147" width="85" height="32" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.8"/>
+          <text x="352" y="168" text-anchor="middle">TT-102</text>
+          <polyline points="310,164 70,164 70,84" fill="none" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ak)"/>
+        </svg>`
+      }
+    };
+    function renderStrat(key) {
+      const s = strategies[key];
+      document.getElementById('stratContent').innerHTML = `
+        <div class="svg-box w-full overflow-x-auto bg-[var(--background)] rounded-xl border border-[var(--border)] p-3">${s.svg}</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]"><div class="font-bold mb-1">Nguyên lý</div><div class="text-[var(--muted-foreground)]">${s.desc}</div></div>
+          <div class="p-3 rounded-lg border border-[var(--success)] bg-[var(--background)]"><div class="font-bold text-[var(--success)] mb-1">Ưu điểm</div><div class="text-[var(--muted-foreground)]">${s.pros}</div></div>
+          <div class="p-3 rounded-lg border border-[var(--error)] bg-[var(--background)]"><div class="font-bold text-[var(--error)] mb-1">Nhược điểm</div><div class="text-[var(--muted-foreground)]">${s.cons}</div></div>
+        </div>`;
+    }
+    document.querySelectorAll('.strat-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.strat-btn').forEach(x => x.setAttribute('aria-selected', 'false'));
+        b.setAttribute('aria-selected', 'true');
+        renderStrat(b.dataset.s);
+      });
+    });
+    renderStrat('fb');
+
+    // ---- Step Response Simulator ----
+    let simMode = '1';
+    const slK = document.getElementById('slK'), slTau = document.getElementById('slTau'), slTheta = document.getElementById('slTheta'), slZeta = document.getElementById('slZeta');
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(x => x.setAttribute('aria-selected', 'false'));
+        b.setAttribute('aria-selected', 'true');
+        simMode = b.dataset.mode;
+        slZeta.disabled = simMode === '1';
+        document.getElementById('wrapZeta').style.opacity = simMode === '1' ? '0.4' : '1';
+        drawStep();
+      });
+    });
+    [slK, slTau, slTheta, slZeta].forEach(el => el.addEventListener('input', drawStep));
+
+    function drawStep() {
+      const K = +slK.value, tau = +slTau.value, theta = +slTheta.value, zeta = +slZeta.value;
+      document.getElementById('vK').textContent = K.toFixed(1);
+      document.getElementById('vTau').textContent = tau.toFixed(1) + ' s';
+      document.getElementById('vTheta').textContent = theta.toFixed(1) + ' s';
+      document.getElementById('vZeta').textContent = zeta.toFixed(2);
+
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue('--foreground').trim() || '#e5e7eb';
+      const muted = cs.getPropertyValue('--muted-foreground').trim() || '#9ca3af';
+      const border = cs.getPropertyValue('--border').trim() || '#374151';
+      const c1 = cs.getPropertyValue('--chart-1').trim() || '#3b82f6';
+      const c2 = cs.getPropertyValue('--chart-2').trim() || '#10b981';
+      const warn = cs.getPropertyValue('--warning').trim() || '#f59e0b';
+
+      const cv = document.getElementById('stepCanvas');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const pad = { l: 48, r: 24, t: 22, b: 34 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      ctx.clearRect(0, 0, W, H);
+
+      const tMax = Math.max(20, theta + 7 * tau);
+      const yMax = Math.max(2.6, K * 2.1);
+      const tx = t => pad.l + (t / tMax) * pw;
+      const ty = y => pad.t + ph - (y / yMax) * ph;
+
+      // Grid
+      ctx.strokeStyle = border; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const yv = (yMax / 4) * i;
+        ctx.beginPath(); ctx.moveTo(pad.l, ty(yv)); ctx.lineTo(W - pad.r, ty(yv)); ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(yv.toFixed(1), pad.l - 6, ty(yv) + 4);
+      }
+      for (let i = 0; i <= 5; i++) {
+        const tv = (tMax / 5) * i;
+        ctx.beginPath(); ctx.moveTo(tx(tv), pad.t); ctx.lineTo(tx(tv), H - pad.b); ctx.stroke();
+        ctx.fillStyle = muted; ctx.textAlign = 'center';
+        ctx.fillText(tv.toFixed(0) + 's', tx(tv), H - 12);
+      }
+
+      // Steady-state line
+      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = c2; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, ty(K)); ctx.lineTo(W - pad.r, ty(K)); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = c2; ctx.textAlign = 'left'; ctx.fillText('y_xl = K = ' + K.toFixed(1), pad.l + 6, ty(K) - 6);
+
+      // Response curve
+      ctx.strokeStyle = c1; ctx.lineWidth = 2.6; ctx.beginPath();
+      let peak = 0;
+      const N = 400;
+      for (let i = 0; i <= N; i++) {
+        const t = (tMax / N) * i;
+        let y = 0;
+        const u = t - theta;
+        if (u > 0) {
+          if (simMode === '1') {
+            y = K * (1 - Math.exp(-u / tau));
+          } else {
+            if (zeta === 0) {
+              y = K * (1 - Math.cos(u / tau));
+            } else if (zeta < 1) {
+              const wd = Math.sqrt(1 - zeta * zeta);
+              const beta = Math.acos(zeta);
+              y = K * (1 - (Math.exp(-zeta * u / tau) / wd) * Math.sin((wd / tau) * u + beta));
+            } else if (Math.abs(zeta - 1) < 1e-4) {
+              y = K * (1 - (1 + u / tau) * Math.exp(-u / tau));
+            } else {
+              const r = Math.sqrt(zeta * zeta - 1);
+              const s1r = -(zeta - r) / tau, s2r = -(zeta + r) / tau;
+              y = K * (1 + (s2r * Math.exp(s1r * u) - s1r * Math.exp(s2r * u)) / (s1r - s2r));
+            }
+          }
+        }
+        if (y > peak) peak = y;
+        if (i === 0) ctx.moveTo(tx(t), ty(y)); else ctx.lineTo(tx(t), ty(y));
+      }
+      ctx.stroke();
+
+      // Key markers for 1st order
+      if (simMode === '1') {
+        const t63 = theta + tau, t5 = theta + 5 * tau;
+        ctx.fillStyle = warn;
+        ctx.beginPath(); ctx.arc(tx(t63), ty(0.632 * K), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText('63% tại θ+τ', tx(t63) + 6, ty(0.632 * K) + 12);
+        if (t5 <= tMax) {
+          ctx.beginPath(); ctx.arc(tx(t5), ty(0.993 * K), 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText('99% (5τ)', tx(t5) - 24, ty(0.993 * K) + 16);
+        }
+      }
+
+      const pot = K > 0 && peak > K ? ((peak - K) / K) * 100 : 0;
+      const ratio = theta / tau;
+      const rec = ratio < 0.2 ? 'ON/OFF' : ratio <= 1 ? 'Liên tục (PI/PID)' : 'Nhiều vòng';
+      const stats = document.getElementById('simStats');
+      if (simMode === '1') {
+        stats.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">G(s) = ${K.toFixed(1)}·e<sup>−${theta}s</sup> / (${tau}s + 1)</span>
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">t = τ → <strong>63%</strong> | 3τ → <strong>95%</strong> | 5τ → <strong>99%</strong> (t<sub>xl</sub> ≈ ${(theta+5*tau).toFixed(1)}s)</span>
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">θ/τ = <strong>${ratio.toFixed(2)}</strong> → gợi ý: <strong>${rec}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--success)] text-[var(--success)]">Không có vọt lố</span>`;
+      } else {
+        const regime = zeta === 0 ? 'Dao động điều hòa (biên độ không đổi)' : zeta < 1 ? 'Dao động tắt dần (có vọt lố)' : 'Không dao động (ζ càng lớn càng chậm)';
+        stats.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">Chế độ: <strong>${regime}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">POT ≈ <strong>${pot.toFixed(1)}%</strong></span>
+          <span class="px-2.5 py-1 rounded-lg border border-[var(--warning)] text-[var(--warning)]">⚠️ tr. 18 ghi "Hệ bậc 2 luôn có vọt lố" (thực tế chỉ khi 0 ≤ ζ &lt; 1)</span>`;
+      }
+    }
+    window.addEventListener('themechange', drawStep);
+
+    // ---- Tuning Methods ----
+    const tunes = {
+      ds: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 font-mono">
+          <div class="font-sans font-bold text-sm">FOPDT → ra bộ điều khiển PI</div>
+          <div>G<sub>p</sub> = K·e<sup>−θs</sup> / (τs + 1)</div>
+          <div>k<sub>c</sub> = τ / [K·(τ<sub>cl</sub> + θ)]</div>
+          <div>τ<sub>I</sub> = τ</div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 font-mono">
+          <div class="font-sans font-bold text-sm">Bậc 2 có trễ → ra bộ điều khiển PID</div>
+          <div>G<sub>p</sub> = K·e<sup>−θs</sup> / [(τ₁s + 1)(τ₂s + 1)]</div>
+          <div>k<sub>c</sub> = (τ₁ + τ₂) / [K·(τ<sub>cl</sub> + θ)]</div>
+          <div>τ<sub>I</sub> = τ₁ + τ₂ &nbsp;|&nbsp; τ<sub>d</sub> = (τ₁τ₂) / (τ₁ + τ₂)</div>
+        </div>
+      </div>`,
+      imc: `<div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[520px] font-mono">
+        <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5">Mô hình</th><th>k·k<sub>c</sub></th><th>τ<sub>I</sub></th><th>τ<sub>d</sub></th></tr></thead>
+        <tbody class="divide-y divide-[var(--border)]">
+          <tr><td class="py-1.5">A: k / (τs+1)</td><td>τ / τ<sub>c</sub></td><td>τ</td><td>—</td></tr>
+          <tr><td class="py-1.5">B: k / [(τ₁s+1)(τ₂s+1)]</td><td>(τ₁+τ₂) / τ<sub>c</sub></td><td>τ₁+τ₂</td><td>τ₁τ₂/(τ₁+τ₂)</td></tr>
+          <tr><td class="py-1.5">D: k / s</td><td>2 / τ<sub>c</sub></td><td>2τ<sub>c</sub></td><td>—</td></tr>
+          <tr><td class="py-1.5">E: k / [s(τs+1)]</td><td>(2τ<sub>c</sub>+τ) / τ<sub>c</sub>²</td><td>2τ<sub>c</sub>+τ</td><td>2τ<sub>c</sub>τ/(2τ<sub>c</sub>+τ)</td></tr>
+          <tr><td class="py-1.5">H: k·e<sup>−θs</sup> / (τs+1)</td><td>τ / (τ<sub>c</sub>+θ)</td><td>τ</td><td>—</td></tr>
+          <tr><td class="py-1.5">M: k·e<sup>−θs</sup> / s</td><td>(2τ<sub>c</sub>+θ) / (τ<sub>c</sub>+θ)²</td><td>2τ<sub>c</sub>+θ</td><td>—</td></tr>
+        </tbody>
+      </table></div>`,
+      step: `<div class="space-y-2">
+        <div class="text-[var(--muted-foreground)]">Áp dụng cho <strong>θ/τ từ 0,1 – 0,6</strong>. Không dùng cho quá trình không ổn định (trừ 1 khâu tích phân bậc nhất); kẻ tiếp tuyến kém chính xác.</div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse font-mono">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5">Loại</th><th>k<sub>c</sub></th><th>τ<sub>I</sub></th><th>τ<sub>d</sub></th></tr></thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="py-1.5">P</td><td>τ/(kθ) hay 1/(k'θ)</td><td>—</td><td>—</td></tr>
+            <tr><td class="py-1.5">PI</td><td>0,9τ/(kθ) hay 0,9/(k'θ)</td><td>3,3θ</td><td>—</td></tr>
+            <tr><td class="py-1.5">PID</td><td>1,2τ/(kθ) hay 1,2/(k'θ)</td><td>2θ</td><td>0,5θ</td></tr>
+          </tbody>
+        </table></div>
+      </div>`,
+      ult: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="font-bold">Dao động tới hạn (Z-N 2)</div>
+          <div class="text-[var(--muted-foreground)]">Nhược: dễ gây mất ổn định, vượt giới hạn kiểm soát.</div>
+          <div class="font-mono">P: k<sub>c</sub>=0,5K<sub>th</sub> | PI: 0,45K<sub>th</sub>, T<sub>th</sub>/1,2 | PID: 0,6K<sub>th</sub>, 0,5T<sub>th</sub>, 0,125T<sub>th</sub></div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="font-bold">Tyreus – Luyben (ít dao động hơn)</div>
+          <div class="text-[var(--muted-foreground)]">Giảm k<sub>c</sub>, tăng τ<sub>I</sub> và τ<sub>d</sub> so với Z-N 2.</div>
+          <div class="font-mono">PI: k<sub>p</sub>=K<sub>th</sub>/3,2, τ<sub>I</sub>=2,2T<sub>th</sub><br/>PID: k<sub>c</sub>=K<sub>th</sub>/2,2, τ<sub>I</sub>=2,2T<sub>th</sub>, τ<sub>d</sub>=T<sub>th</sub>/6,3</div>
+        </div>
+      </div>`,
+      sim: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-bold">Rơle – phản hồi &amp; PID Tuner (tr. 24)</div>
+          <div>• <strong>Rơle (Åström–Hägglund):</strong> tránh thử sai nhiều lần, giảm nguy cơ đưa hệ tới giới hạn cho phép.</div>
+          <div>• <strong>PID Tuner:</strong> Output saturation (giới hạn đầu ra), Filter coeff (hệ số lọc N), Automated tuning, Response time, Transient behavior, Update block.</div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-bold">Các khối MATLAB Simulink (tr. 24–25)</div>
+          <div>• <strong>Nguồn:</strong> Step, Signal Generator.</div>
+          <div>• <strong>Tải:</strong> Mux (ghép kênh), Scope (xem theo t), XY Graph (tương quan 2 tín hiệu).</div>
+          <div>• <strong>Xử lý:</strong> Sum, Gain, Transfer Fcn (Numerator/Denominator), Relay (Switch on/off point), PID Controller.</div>
+        </div>
+      </div>`
+    };
+    function renderTune(k) { document.getElementById('tuneContent').innerHTML = tunes[k]; }
+    document.querySelectorAll('.tune-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tune-btn').forEach(x => x.setAttribute('aria-selected', 'false'));
+        b.setAttribute('aria-selected', 'true');
+        renderTune(b.dataset.m);
+      });
+    });
+    renderTune('ds');
+
+    // ---- Standalone Light/Dark Theme Toggle ----
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        window.dispatchEvent(new Event('themechange'));
+      });
+    })();
+  </script>
+</body>
+</html>

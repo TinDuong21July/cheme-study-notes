@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemE Study Notes — Tin Duong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+      --foreground: #0f172a; --muted-foreground: #475569; --primary: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120; --card: #111827; --border: #1f2937;
+        --foreground: #f1f5f9; --muted-foreground: #94a3b8; --primary: #3b82f6;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0">
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <header class="space-y-1 border-b border-[var(--border)] pb-4">
+      <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kỹ thuật Hóa học • HCMUT</div>
+      <h1 class="text-2xl sm:text-3xl font-bold">ChemE Study Notes</h1>
+      <p class="text-sm text-[var(--muted-foreground)]">Tổng hợp sơ đồ ôn thi trực quan &amp; tương tác.</p>
+    </header>
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="./csdk/" class="block p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">25 trang • 6 chuyên đề</span>
+          <span class="text-sm font-semibold text-[var(--primary)]">Mở →</span>
+        </div>
+        <h2 class="text-lg font-bold">Cơ sở Điều khiển Quá trình (CSĐK)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Vòng điều khiển, bộ giải mã ISA-5.1, 5 sách lược ĐK, 5 vòng công nghiệp, mô phỏng đáp ứng bậc 1/2, PID &amp; MATLAB Simulink.</p>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
