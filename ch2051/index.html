@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CH2051 — Thiết kế tháp hấp thu Methanol | ChemE Study Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+      --foreground: #0f172a; --muted-foreground: #475569; --primary: #2563eb;
+      --accent-bg: #eff6ff; --accent-border: #bfdbfe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120; --card: #111827; --border: #1f2937;
+        --foreground: #f1f5f9; --muted-foreground: #94a3b8; --primary: #3b82f6;
+        --accent-bg: #172554; --accent-border: #1d4ed8;
+      }
+    }
+    .tab-btn.active {
+      background: var(--primary); color: #ffffff; border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0">
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <!-- Top bar -->
+    <nav class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <a href="../" class="hover:text-[var(--primary)] font-semibold">← ChemE Study Notes</a>
+      <div class="flex items-center gap-3">
+        <span>CH2051 • Truyền khối • HK261</span>
+        <a href="https://github.com/TinDuong21July/CH2051-Methanol-Absorption-Column" target="_blank" rel="noopener"
+           class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--foreground)] font-semibold">
+          Repo GitHub ↗
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="space-y-3 border-b border-[var(--border)] pb-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--accent-bg)] border border-[var(--accent-border)] text-[var(--primary)]">Nhóm 9 • Lớp A01</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">GVHD: PGS.TS. Trần Tấn Việt</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Fork from Phạm Đình Khiêm</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold leading-tight">Thiết kế tháp hấp thu Methanol bằng nước</h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
+        Thu hồi hơi MeOH từ dòng khí thải dây chuyền formaldehyde (18.000 Nm³/h, 30 °C, 1,2 bar; giảm từ 2,5% mol xuống 0,1% mol) bằng tháp đệm chảy ngược dòng Mellapak 250Y kết hợp chưng cất tái sinh dung môi.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <a href="https://github.com/TinDuong21July/CH2051-Methanol-Absorption-Column/raw/main/Bao_cao_Nhom_9_CH2051_v2.docx"
+           class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-white font-semibold hover:opacity-90">
+          Tải báo cáo (.docx)
+        </a>
+        <a href="https://github.com/TinDuong21July/CH2051-Methanol-Absorption-Column/blob/main/REPORT_FINAL.md" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold">
+          Xem bản Markdown
+        </a>
+        <a href="https://github.com/TinDuong21July/CH2051-Methanol-Absorption-Column/tree/main/scripts" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold">
+          Scripts Python
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Hiệu suất η<sub>Y</sub></div>
+        <div class="text-xl font-bold text-[var(--primary)]">96,10%</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">618,15 kg/h MeOH</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Hệ số phân bố m</div>
+        <div class="text-xl font-bold">0,2874</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">H = 34,49 kPa</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Nước vận hành (f=1,5)</div>
+        <div class="text-xl font-bold">5,50 m³/h</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">303,77 kmol/h</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Số ĐVTK (N<sub>OG</sub>)</div>
+        <div class="text-xl font-bold">7,47</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">Z<sub>tk</sub> = 9,0 m (2×4,5)</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Đường kính tháp D</div>
+        <div class="text-xl font-bold">2,3 m</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">w<sub>1</sub> = 1,13 m/s</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">Thủy lực GPDC</div>
+        <div class="text-xl font-bold">32,5% ngập</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">ΔP = 0,84 kPa</div>
+      </div>
+    </section>
+
+    <!-- Interactive Figures -->
+    <section class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-base font-bold">Hình vẽ kỹ thuật (300 DPI)</h2>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button class="tab-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-fig="0">Hình 1: Đồ thị Y–X</button>
+          <button class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-fig="1">Hình 2: Cấu tạo tháp</button>
+          <button class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-fig="2">Hình 3: Lưu đồ PFD</button>
+        </div>
+      </div>
+      <div class="rounded-lg bg-white p-2 border border-[var(--border)] flex justify-center">
+        <img id="fig-img" src="./figures/hinh_3_can_bang_lam_viec.png" alt="Đồ thị đường cân bằng và làm việc" class="max-h-[520px] w-auto object-contain" />
+      </div>
+      <p id="fig-cap" class="text-xs italic text-center text-[var(--muted-foreground)]">
+        Hình 1. Đường cân bằng, đường làm việc (f = 1,5) và đường làm việc tối thiểu của hệ MeOH–nước ở 30 °C, 1,2 bar.
+      </p>
+    </section>
+
+    <!-- Interactive Sensitivity for f -->
+    <section class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold">Độ nhạy theo hệ số dư dung môi f = L<sub>tr</sub> / L<sub>tr,min</sub></h2>
+          <p class="text-xs text-[var(--muted-foreground)]">L<sub>tr,min</sub> = 202,52 kmol/h (3.648,3 kg/h) • (L<sub>tr</sub>/G<sub>tr</sub>)<sub>min</sub> = 0,2586</p>
+        </div>
+        <div class="flex gap-1.5 text-xs">
+          <button class="f-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-f="1.2">f = 1,2</button>
+          <button class="f-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-f="1.3">f = 1,3</button>
+          <button class="f-btn tab-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition" data-f="1.5">f = 1,5 (chọn)</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">L<sub>tr</sub> (kmol/h)</div>
+          <div id="f-ltr" class="text-base font-bold mt-0.5">303,77</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Hệ số hấp thu A</div>
+          <div id="f-a" class="text-base font-bold mt-0.5">1,350</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">N<sub>OG</sub></div>
+          <div id="f-nog" class="text-base font-bold mt-0.5">7,47</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Z<sub>tt</sub> (m)</div>
+          <div id="f-z" class="text-base font-bold mt-0.5">7,47</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Nồng độ đáy</div>
+          <div id="f-wt" class="text-base font-bold mt-0.5">10,15% kl</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">MWR đỉnh</div>
+          <div id="f-mwr" class="text-base font-bold mt-0.5">1,32 m³/m²·h</div>
+        </div>
+      </div>
+      <p id="f-note" class="text-xs text-[var(--muted-foreground)]">
+        A = 1,350 nằm trong vùng làm việc ổn định (1,2–1,5), chiều cao đệm hợp lý (Z<sub>tk</sub> = 9,0 m sau hệ số an toàn 20%), tải tưới vượt ngưỡng MWR của đệm cấu trúc (1,0 m³/m²·h).
+      </p>
+    </section>
+
+    <!-- Packing Comparison -->
+    <section class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 overflow-x-auto">
+      <h2 class="text-base font-bold">So sánh vật liệu đệm &amp; kiểm tra GPDC (Z<sub>tk</sub> = 9,0 m)</h2>
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+            <th class="py-2 pr-3">Loại đệm</th>
+            <th class="py-2 px-2">a (m²/m³)</th>
+            <th class="py-2 px-2">ε (%)</th>
+            <th class="py-2 px-2">F<sub>p</sub> (ft⁻¹)</th>
+            <th class="py-2 px-2">% ngập</th>
+            <th class="py-2 px-2">w<sub>ngập</sub> (m/s)</th>
+            <th class="py-2 px-2">ΔP<sub>đệm</sub> (kPa)</th>
+            <th class="py-2 pl-2">Làm ướt (MWR)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)]">
+          <tr>
+            <td class="py-2 pr-3">Vòng Raschig sứ 50 mm</td>
+            <td class="py-2 px-2">92</td>
+            <td class="py-2 px-2">74</td>
+            <td class="py-2 px-2">64,9</td>
+            <td class="py-2 px-2">51,9%</td>
+            <td class="py-2 px-2">2,17</td>
+            <td class="py-2 px-2">1,78</td>
+            <td class="py-2 pl-2 text-red-500">Không đạt</td>
+          </tr>
+          <tr>
+            <td class="py-2 pr-3">Pall Ring kim loại 50 mm</td>
+            <td class="py-2 px-2">105</td>
+            <td class="py-2 px-2">96</td>
+            <td class="py-2 px-2">27,1</td>
+            <td class="py-2 px-2">35,9%</td>
+            <td class="py-2 px-2">3,14</td>
+            <td class="py-2 px-2">0,63</td>
+            <td class="py-2 pl-2 text-red-500">Không đạt (~6–8)</td>
+          </tr>
+          <tr class="bg-[var(--accent-bg)] font-semibold">
+            <td class="py-2 pr-3 text-[var(--primary)]">Mellapak 250Y SS316L (chọn)</td>
+            <td class="py-2 px-2">250</td>
+            <td class="py-2 px-2">98</td>
+            <td class="py-2 px-2">20,1</td>
+            <td class="py-2 px-2">32,5%</td>
+            <td class="py-2 px-2">3,47</td>
+            <td class="py-2 px-2">0,44</td>
+            <td class="py-2 pl-2 text-emerald-600 dark:text-emerald-400">Đạt (≥ 1,0)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Key Internals & Thermal/Regen -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+        <h2 class="text-base font-bold">Thiết bị nội bộ tháp T-101</h2>
+        <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+          <li><strong class="text-[var(--foreground)]">Bộ phân phối lỏng máng lỗ SS316L:</strong> 9 máng × 32 lỗ = 288 lỗ Ø2,5 mm (69,3 điểm/m²), cột áp h = 118,9 mm (42,8 mm ở 60% tải).</li>
+          <li><strong class="text-[var(--foreground)]">Khay thu &amp; tái phân phối giữa tháp:</strong> đặt giữa 2 lớp đệm 4,5 m, cùng cấu hình 288 lỗ Ø2,5 mm (h = 152,1 mm ở tải đáy).</li>
+          <li><strong class="text-[var(--foreground)]">Bộ tách giọt đỉnh (Demister):</strong> lưới đan SS316L dày 150 mm, v<sub>max</sub> = 2,86 m/s (Souders–Brown, K = 0,1067 m/s), w<sub>2</sub> = 38,4% v<sub>max</sub>.</li>
+        </ul>
+      </div>
+      <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+        <h2 class="text-base font-bold">Hiệu ứng nhiệt &amp; tái sinh dung môi</h2>
+        <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+          <li><strong class="text-[var(--foreground)]">Nhiệt hấp thu:</strong> Q = 238,5 kW (ΔH<sub>abs</sub> = 44,50 kJ/mol). Độ tăng nhiệt đoạn nhiệt lỏng ~39,4 K (có kể khí ~17,9 K) → khuyến nghị lắp giải nhiệt trung gian E-101.</li>
+          <li><strong class="text-[var(--foreground)]">Phát thải khí ra:</strong> 1.000 ppmv ≈ 1.429 mg/Nm³ (25,11 kg/h) → cần đối chiếu quy chuẩn hiện hành trước khi xả.</li>
+          <li><strong class="text-[var(--foreground)]">Tái sinh chưng cất T-102:</strong> ~12–15 bậc, R ≈ 1,2, thu MeOH ≥ 99,5% kl (618,1 kg/h), nồi đun ~0,48 MW, tuần hoàn nước đáy về đỉnh T-101.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer / Credits -->
+    <footer class="border-t border-[var(--border)] pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>Thành viên Nhóm 9: Dương Trung Tín • Trần Trí Khôi Nguyên • Phạm Đình Khiêm • Nguyễn Minh Nhân • Trịnh Quốc Thái</div>
+      <div>Nguồn tham khảo chính: Perry's (9th ed.), Kister (1992), Strigle (1994)</div>
+    </footer>
+  </main>
+
+  <script>
+    const figs = [
+      { src: "./figures/hinh_3_can_bang_lam_viec.png", cap: "Hình 1. Đường cân bằng, đường làm việc (f = 1,5) và đường làm việc tối thiểu của hệ MeOH–nước ở 30 °C, 1,2 bar." },
+      { src: "./figures/hinh_2_cau_tao_thap.png", cap: "Hình 2. Sơ đồ mặt cắt cấu tạo tháp hấp thu đệm 2 lớp T-101 (D = 2,3 m, Z_tk = 9,0 m)." },
+      { src: "./figures/hinh_1_pfd.png", cap: "Hình 3. Sơ đồ quy trình công nghệ (PFD) hệ thống hấp thu MeOH (T-101) và chưng cất tái sinh dung môi (T-102)." }
+    ];
+    document.querySelectorAll(".tab-btn[data-fig]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn[data-fig]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = figs[Number(btn.dataset.fig)];
+        document.getElementById("fig-img").src = f.src;
+        document.getElementById("fig-cap").textContent = f.cap;
+      });
+    });
+
+    const fData = {
+      "1.2": { ltr: "243,02", a: "1,080", nog: "12,42", z: "12,42", wt: "12,37% kl", mwr: "1,06 m³/m²·h", note: "A = 1,080 sát ngưỡng A = 1 nên N_OG tăng vọt (Z_tk > 14 m sau hệ số an toàn 20%), tải tưới vừa chạm ngưỡng tối thiểu 1,0 m³/m²·h." },
+      "1.3": { ltr: "263,27", a: "1,170", nog: "9,79", z: "9,79", wt: "11,53% kl", mwr: "1,15 m³/m²·h", note: "Cải thiện so với f = 1,2 nhưng vẫn còn thấp dưới ngưỡng A = 1,2 và ít dự phòng khi nhiệt độ tháp tăng do nhiệt hấp thu." },
+      "1.5": { ltr: "303,77", a: "1,350", nog: "7,47", z: "7,47", wt: "10,15% kl", mwr: "1,32 m³/m²·h", note: "A = 1,350 nằm trong vùng làm việc ổn định (1,2–1,5), chiều cao đệm hợp lý (Z_tk = 9,0 m sau hệ số an toàn 20%), tải tưới vượt ngưỡng MWR của đệm cấu trúc (1,0 m³/m²·h)." }
+    };
+    document.querySelectorAll(".f-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("tab-btn", "active"));
+        btn.classList.add("tab-btn", "active");
+        const d = fData[btn.dataset.f];
+        document.getElementById("f-ltr").textContent = d.ltr;
+        document.getElementById("f-a").textContent = d.a;
+        document.getElementById("f-nog").textContent = d.nog;
+        document.getElementById("f-z").textContent = d.z;
+        document.getElementById("f-wt").textContent = d.wt;
+        document.getElementById("f-mwr").textContent = d.mwr;
+        document.getElementById("f-note").textContent = d.note;
+      });
+    });
+  </script>
+</body>
+</html>
